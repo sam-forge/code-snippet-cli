@@ -1,59 +1,48 @@
 import argparse
+from html import parser
 
-#Step 1 : Main parser
-parser = argparse.ArgumentParser(
-    description="Code Snippet Manager"
-)
+def create_parser():
 
-#Step 2 : Create subprasers
-subparsers = parser.add_subparsers(
-    dest = "command",
-    required=True
-)
+    #Step 1 : Main parser
+    parser = argparse.ArgumentParser(
+        description="Code Snippet Manager"
+   )
 
-#Step 3 : Create add subpraser
-add_parser = subparsers.add_parser("add")
-list_parser = subparsers.add_parser("list")
-view_parser = subparsers.add_parser("view")
-search_parser = subparsers.add_parser("search")
-update_parser = subparsers.add_parser("update")
-delete_parser = subparsers.add_parser("delete")
+    #Step 2 : Create subprasers
+    subparsers = parser.add_subparsers(
+        dest = "command",
+        required=True
+    )
 
-#Step 4 : Add arguments
-add_parser.add_argument("--title",required=True)
-add_parser.add_argument("--code",required=True)
-add_parser.add_argument("--language",required=True)
-add_parser.add_argument("--tags",required=True)
+    #Step 3 : Create subparsers for each command
+    add_parser = subparsers.add_parser("add")
+    list_parser = subparsers.add_parser("list")
+    view_parser = subparsers.add_parser("view")
+    search_parser = subparsers.add_parser("search")
+    update_parser = subparsers.add_parser("update")
+    delete_parser = subparsers.add_parser("delete")
 
-view_parser.add_argument("--id",required=True,type=int)
+    #Step 4 : Add arguments for each subparser
+    #Add
+    add_parser.add_argument("--title",required=True)
+    add_parser.add_argument("--code",required=True)
+    add_parser.add_argument("--language",required=True)
+    add_parser.add_argument("--tags",required=True)
 
-search_parser.add_argument("--keyword",required=True)
+    #View
+    view_parser.add_argument("--id",required=True,type=int)
 
-update_parser.add_argument("--id",required=True,type=int)
-update_parser.add_argument("--title",required=True)
-update_parser.add_argument("--code",required=True)
-update_parser.add_argument("--language",required=True)
-update_parser.add_argument("--tags",required=True)
+    # Search
+    search_parser.add_argument("--keyword",required=True)
 
-delete_parser.add_argument("--id",required=True,type=int)
+    # Update
+    update_parser.add_argument("--id",required=True,type=int)
+    update_parser.add_argument("--title",required=True)
+    update_parser.add_argument("--code",required=True)
+    update_parser.add_argument("--language",required=True)
+    update_parser.add_argument("--tags",required=True)
 
-#Step 5 : Parse the arguments
-args = parser.parse_args()
+    # Delete
+    delete_parser.add_argument("--id",required=True,type=int)
 
-if args.command == "add" :
-    print(args.title)
-    print(args.code)
-    print(args.language)
-    print(args.tags)
-
-elif args.command == "view" : 
-    print(args.id)
-
-elif args.command == "search" :
-    print(args.keyword)
-
-elif args.command == "update" :
-    print(args.id)
-
-elif args.command == "delete" :
-    print(args.id)
+    return parser
